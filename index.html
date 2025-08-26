@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="logo">PriceWise</div>
+            <div class="tagline">Smart Shopping, Better Savings</div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="button" class="login-btn" onclick="handleLogin(event)">Sign In to PriceWise</button>
+            </form>
+            <div class="social-login-options">
+                <p>Or sign up with</p>
+                <div class="social-buttons">
+                    <button class="social-btn google"><i class="fab fa-google"></i> Sign Up with Google</button>
+                    <button class="social-btn facebook"><i class="fab fa-facebook-f"></i> Sign Up with Facebook</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">PriceWise</div>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search for products..." onkeyup="searchProducts()">
+                    </div>
+                    <nav>
+                        <ul class="nav-menu">
+                            <li class="nav-item active" data-page="home">Home</li>
+                            <li class="nav-item" data-page="cart">Cart</li>
+                            <li class="nav-item" data-page="checkout">Checkout</li>
+                            <li class="nav-item" data-page="profile">Profile</li>
+                            <li class="nav-item" data-page="subscription">Subscription</li>
+                        </ul>
+                    </nav>
+                    <div class="cart-icon" onclick="showPage('cart')">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <section class="hero-section">
+                <div class="container hero-content">
+                    <h1 class="hero-title">Welcome to PriceWise</h1>
+                    <p class="hero-subtitle">Find the best deals across all platforms!</p>
+                </div>
+            </section>
+
+            <section class="categories-section">
+                <div class="container">
+                    <h2 class="section-title">Shop by Category</h2>
+                    <div class="categories-grid">
+                        <div class="category-card" onclick="openCategoryPage('Electronics')">
+                            <div class="category-icon">📱</div>
+                            <h3>Electronics</h3>
+                        </div>
+                        <div class="category-card" onclick="openCategoryPage('Fashion')">
+                            <div class="category-icon">👗</div>
+                            <h3>Fashion</h3>
+                        </div>
+                        <div class="category-card" onclick="openCategoryPage('Home & Garden')">
+                            <div class="category-icon">🏠</div>
+                            <h3>Home & Garden</h3>
+                        </div>
+                        <div class="category-card" onclick="openCategoryPage('Sports')">
+                            <div class="category-icon">⚽</div>
+                            <h3>Sports</h3>
+                        </div>
+                        <div class="category-card" onclick="openCategoryPage('Books')">
+                            <div class="category-icon">📚</div>
+                            <h3>Books</h3>
+                        </div>
+                        <div class="category-card" onclick="openCategoryPage('Beauty')">
+                            <div class="category-icon">💄</div>
+                            <h3>Beauty</h3>
+                        </div>
+                        <div class="category-card" onclick="openCategoryPage('Food')">
+                            <div class="category-icon">🍕</div>
+                            <h3>Food</h3>
+                        </div>
+                        <div class="category-card" onclick="openCategoryPage('Toys')">
+                            <div class="category-icon">🧸</div>
+                            <h3>Toys</h3>
+                        </div>
+                        <div class="category-card" onclick="openCategoryPage('Automotive')">
+                            <div class="category-icon">🚗</div>
+                            <h3>Automotive</h3>
+                        </div>
+                        <div class="category-card" onclick="openCategoryPage('Health')">
+                            <div class="category-icon">💊</div>
+                            <h3>Health</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="products-section">
+                <div class="container">
+                    <h2 class="section-title">Featured Products</h2>
+                    <div id="personalizedFilters" style="text-align: center; margin-bottom: 30px; display: none;">
+                        <h4 style="color: #4CAF50;">✨ Personalized Filters (Pro Feature) ✨</h4>
+                        <p style="color: #777;">Based on your shopping history, here are some tailored suggestions:</p>
+                        <!-- Example personalized filters - add more as needed -->
+                        <div style="display: flex; justify-content: center; gap: 10px; margin-top: 15px;">
+                            <span style="background: #e0f2f7; padding: 8px 15px; border-radius: 20px; font-size: 14px; cursor: pointer;">High Rated (4.5+)</span>
+                            <span style="background: #e0f7e9; padding: 8px 15px; border-radius: 20px; font-size: 14px; cursor: pointer;">Top Sellers</span>
+                        </div>
+                    </div>
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be generated here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cartPage" class="page">
+            <div class="container">
+                <div class="cart-page">
+                    <h2 class="section-title">Your Shopping Cart</h2>
+                    <div id="cartItems"></div>
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+                        <div style="display: flex; justify-content: space-between; margin: 10px 0; font-size: 16px;">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin: 10px 0; font-size: 16px;">
+                            <span>Shipping:</span>
+                            <span>₹99</span>
+                        </div>
+                        <hr style="margin: 15px 0; border-top: 1px dashed #eee;">
+                        <div style="display: flex; justify-content: space-between; font-size: 22px; font-weight: bold; color: #333;">
+                            <span>Total:</span>
+                            <span id="total">₹99</span>
+                        </div>
+                        <button class="checkout-btn" onclick="showPage('checkout')">Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Page -->
+        <div id="checkoutPage" class="page">
+            <div class="container">
+                <div class="checkout-page">
+                    <h2 class="section-title">Checkout</h2>
+                    
+                    <div class="checkout-form">
+                        <h3>Shipping Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State</label>
+                                <input type="text" id="state" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="zipCode">ZIP Code</label>
+                                <input type="text" id="zipCode" required>
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top: 30px; margin-bottom: 20px; color: #333;">Payment Method</h3>
+                        <div class="payment-methods">
+                            <div class="payment-method selected">
+                                <i class="fas fa-credit-card"></i>
+                                <div>Credit Card</div>
+                            </div>
+                            <div class="payment-method">
+                                <i class="fab fa-paypal"></i>
+                                <div>PayPal</div>
+                            </div>
+                            <div class="payment-method">
+                                <i class="fas fa-university"></i>
+                                <div>Bank Transfer</div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input type="text" id="expiryDate" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+
+                        <div class="savings-highlight">
+                            💰 You're saving ₹<span id="actualSavings">0</span> compared to other platforms!
+                        </div>
+
+                        <button class="checkout-btn" onclick="placeOrder()">Place Order - <span id="finalTotal">₹0</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page">
+            <div class="container">
+                <div class="profile-page-content">
+                    <h2 class="section-title">My Profile</h2>
+                    <div class="profile-summary">
+                        <h3>Total Savings with PriceWise</h3>
+                        <p>₹<span id="cumulativeSavings">0</span></p>
+                        <p class="pro-status-message" id="proStatusMessage"></p>
+                    </div>
+
+                    <div class="order-history">
+                        <h3>Order History</h3>
+                        <div id="ordersContainer">
+                            <!-- Order history will be populated here -->
+                            <div class="no-orders-message" id="noOrdersMessage">No orders placed yet.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription Page -->
+        <div id="subscriptionPage" class="page">
+            <section class="subscription-section">
+                <div class="container">
+                    <h2 class="section-title">Unlock PriceWise Pro Features</h2>
+                    <p style="margin-bottom: 40px; color: #666; font-size: 18px;">Upgrade to Pro for an even smarter shopping experience!</p>
+
+                    <div class="subscription-plans">
+                        <!-- Free Plan -->
+                        <div class="plan-card">
+                            <div class="plan-title">Free</div>
+                            <div class="plan-price">₹0<span>/month</span></div>
+                            <ul class="plan-features">
+                                <li><i class="fas fa-check-circle"></i> Basic Price Comparison</li>
+                                <li><i class="fas fa-check-circle"></i> Cart Management</li>
+                                <li class="dimmed"><i class="fas fa-times-circle"></i> Price Drop Alerts</li>
+                                <li class="dimmed"><i class="fas fa-times-circle"></i> Personalized Filters</li>
+                                <li class="dimmed"><i class="fas fa-times-circle"></i> Ad-Free Experience</li>
+                            </ul>
+                            <button class="activate-pro-btn" style="background: #ccc; cursor: default;" disabled>Current Plan</button>
+                        </div>
+
+                        <!-- Pro Plan -->
+                        <div class="plan-card pro">
+                            <div class="plan-title">PriceWise Pro</div>
+                            <div class="plan-price">₹199<span>/month</span></div>
+                            <ul class="plan-features">
+                                <li><i class="fas fa-check-circle"></i> Basic Price Comparison</li>
+                                <li><i class="fas fa-check-circle"></i> Cart Management</li>
+                                <li><i class="fas fa-check-circle"></i> Price Drop Alerts</li>
+                                <li><i class="fas fa-check-circle"></i> Personalized Filters</li>
+                                <li><i class="fas fa-check-circle"></i> Ad-Free Experience</li>
+                            </ul>
+                            <button class="activate-pro-btn" id="goProBtn" onclick="activatePro()">Go Pro Now!</button>
+                            <div id="proActiveMessage" class="pro-status-message" style="display: none;">You are a Pro user!</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Category Products Page -->
+        <div id="categoryProductsPage" class="page">
+            <section class="category-products-section">
+                <div class="container">
+                    <div class="header-section">
+                        <h2 id="categoryPageTitle"></h2>
+                        <button class="back-button" onclick="showPage('home')">← Back to Home</button>
+                    </div>
+                    <div class="products-grid" id="categoryProductsGrid">
+                        <!-- Products for the selected category will be generated here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <!-- Message Box for Add to Cart -->
+    <div id="messageBox" class="message-box">
+        <i class="fas fa-check-circle"></i> Item added to cart successfully!
+    </div>
+
+    <!-- Order Success Modal (Razorpay-like) -->
+    <div id="orderSuccessModal" class="order-success-modal">
+        <div class="modal-content">
+            <div class="success-icon">🎉</div>
+            <div class="modal-title">Order Placed Successfully!</div>
+            <div class="modal-message">
+                Your order has been confirmed and will be processed shortly. 
+                Thank you for choosing PriceWise!
+            </div>
+            <div class="modal-details">
+                <div><span>Order ID:</span> <span id="modalOrderId">#PW-</span></div>
+                <div><span>Total Amount:</span> <span id="modalTotalAmount">₹0</span></div>
+                <div><span>Estimated Delivery:</span> <span>3-5 Business Days</span></div>
+                <div><span>Ordered From:</span> <span id="modalOrderedFrom"></span></div>
+                <div><span>Savings on Order:</span> <span id="modalOrderSavings">₹0</span></div>
+            </div>
+            <button class="modal-close-btn" onclick="closeOrderSuccessModal()">Continue Shopping</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
